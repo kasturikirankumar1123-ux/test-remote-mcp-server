@@ -1,7 +1,7 @@
 # def main():
 #     print("Hello from fastmcp-demo-server!")
 from fastmcp import FastMCP
-
+import os
 import sqlite3
 from pathlib import Path
 from datetime import datetime
@@ -19,11 +19,9 @@ mcp = FastMCP("Expense-Tracking-MCP-Remote-Server")
 # 2. DATABASE CONFIGURATION
 # ============================================================
 
-DB_FOLDER = Path(
-    r"C:\Users\Public\projects\FastMCP-Demo_Server\DB"
-)
-
-DB_PATH = DB_FOLDER / "Expenses_Tracking.db"
+DB_DIR = os.getenv("DB_DIR", "./DB")
+os.makedirs(DB_DIR, exist_ok=True)
+DB_PATH = os.path.join(DB_DIR, "expenses.db")
 
 
 # ============================================================
@@ -38,12 +36,7 @@ def get_db_connection():
     Returns a SQLite connection with dictionary-style rows.
     """
 
-    DB_FOLDER.mkdir(parents=True, exist_ok=True)
-
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-
-    return conn
+    return sqlite3.connect(DB_PATH)
 
 
 # ============================================================
