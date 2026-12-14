@@ -12,7 +12,7 @@ from fastmcp import FastMCP
 # 1. FASTMCP SERVER INITIALIZATION
 # ============================================================
 
-mcp = FastMCP("Expense-Tracking-MCP-Server")
+mcp = FastMCP("Expense-Tracking-MCP-Remote-Server")
 
 
 # ============================================================
